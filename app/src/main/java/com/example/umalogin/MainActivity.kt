@@ -11,6 +11,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.umalogin.model.Routes
 import com.example.umalogin.ui.theme.UmaLoginTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,28 +24,20 @@ class MainActivity : ComponentActivity() {
         setContent {
             UmaLoginTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    val navigationController = rememberNavController ()
+                    NavHost(
+                        navController = navigationController ,
+                        startDestination = Routes.loginMedium .route
+                    ) {
+                        composable(Routes.loginCompact.route) {  }
+                        composable(Routes.registerCompact.route) {  }
+                        composable(Routes.loginMedium.route) {  }
+                        composable(Routes.registerMedium.route) {  }
+                        composable(Routes.loginExpanded.route) {  }
+                        composable(Routes.registerExpanded.route) {  }
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    UmaLoginTheme {
-        Greeting("Android")
     }
 }

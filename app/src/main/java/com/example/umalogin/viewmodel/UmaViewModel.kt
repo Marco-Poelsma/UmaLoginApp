@@ -1,11 +1,13 @@
 package com.example.umalogin.viewmodel
 
 import android.util.Patterns
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.lifecycle.MutableLiveData
 import com.example.umalogin.model.User
 
 class UmaViewModel {
     val users: MutableList<User> = mutableListOf();
+    val windowSize = calculateWindowSizeClass(this)
 
     private val _hasAcceptedTC = MutableLiveData<Boolean>(false)
     val hasAcceptedTC = _hasAcceptedTC
