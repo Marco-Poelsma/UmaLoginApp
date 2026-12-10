@@ -44,7 +44,6 @@ class UmaViewModel {
         // Source - https://stackoverflow.com/a/61322656
         // Posted by IR42, modified by community. See post 'Timeline' for change history
         // Retrieved 2026-12-10, License - CC BY-SA 4.0
-
         fun String.onlyLetters() = all { it.isLetter() }
 
         // only letters
